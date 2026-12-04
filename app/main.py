@@ -1,3 +1,4 @@
+import logging
 import hashlib
 import hmac
 import json
@@ -178,6 +179,9 @@ def providers(db: Session = Depends(get_db)):
 async def webhook(secret: str, request: Request):
     if not config.WEBHOOK_SECRET or not hmac.compare_digest(secret, config.WEBHOOK_SECRET):
         raise HTTPException(404)
-    update = Update.model_validate(await request.json(), context={"bot": bot})
-    await dp.feed_update(bot, update)
+    try:
+        update = Update.model_validate(await request.json(), context={"bot": bot})
+        await dp.feed_update(bot, update)
+    except Exception:
+        logging.exception("webhook error")
     return {"ok": True}
