@@ -6,7 +6,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qsl
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
@@ -16,9 +16,27 @@ from sqlalchemy.orm import Session
 from . import config
 from .db import Base, engine, get_db
 from .models import Provider, Review, Trip, User, Vehicle
+from contextlib import asynccontextmanager
 
+from aiogram import Bot
+from aiogram.types import Update
+
+from bot.admin import router as admin_router
+from bot.bot import dp
 Base.metadata.create_all(engine)
-app = FastAPI(title="Review Mini App API")
+bot = Bot(config.BOT_TOKEN)
+
+
+@asynccontextmanager
+async def lifespan(_):
+    dp.include_router(admin_router)
+    if config.PUBLIC_URL and config.WEBHOOK_SECRET:
+        await bot.set_webhook(f"{config.PUBLIC_URL}/webhook/{config.WEBHOOK_SECRET}")
+    yield
+    await bot.session.close()
+
+
+app = FastAPI(title="Review Mini App API", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=config.ALLOWED_ORIGINS,
                    allow_methods=["*"], allow_headers=["*"])
 CRIT = config.CRITERIA["bus"]
@@ -156,3 +174,10 @@ def providers(db: Session = Depends(get_db)):
             Vehicle.provider_id == p.id, Review.status == "approved")).all()
         out.append({"id": p.id, "name": p.name, **summarize(list(rows))})
     return sorted(out, key=lambda x: x.get("overall", 0), reverse=True)
+@app.post("/webhook/{secret}")
+async def webhook(secret: str, request: Request):
+    if not config.WEBHOOK_SECRET or not hmac.compare_digest(secret, config.WEBHOOK_SECRET):
+        raise HTTPException(404)
+    update = Update.model_validate(await request.json(), context={"bot": bot})
+    await dp.feed_update(bot, update)
+    return {"ok": True}
