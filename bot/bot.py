@@ -9,7 +9,7 @@ from sqlalchemy import select
 from app import config
 from app.db import Base, SessionLocal, engine
 from app.models import User
-
+from bot.admin import router as admin_router
 Base.metadata.create_all(engine)
 dp = Dispatcher()
 
@@ -46,6 +46,7 @@ async def contact(m: Message):
 
 
 async def main():
+    dp.include_router(admin_router)
     await dp.start_polling(Bot(config.BOT_TOKEN))
 
 
