@@ -14,3 +14,5 @@ CRITERIA = {
     "bus": ["driver_behavior", "traffic_rules", "cleanliness", "seats",
             "climate", "punctuality", "safety", "value"],
 }
+PUBLIC_URL = os.getenv("PUBLIC_URL", "")
+WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "")
