@@ -3,9 +3,16 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from .config import DATABASE_URL
 
+_url = DATABASE_URL
+if _url.startswith("postgres://"):
+    _url = _url.replace("postgres://", "postgresql+psycopg://", 1)
+elif _url.startswith("postgresql://"):
+    _url = _url.replace("postgresql://", "postgresql+psycopg://", 1)
+
 engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {},
+    _url,
+    pool_pre_ping=True,
+    connect_args={"check_same_thread": False} if _url.startswith("sqlite") else {},
 )
 SessionLocal = sessionmaker(bind=engine)
 
