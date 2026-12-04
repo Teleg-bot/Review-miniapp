@@ -24,6 +24,34 @@ button.primary{width:100%;margin-top:10px}
 .hint{color:var(--hint);font-size:13px}
 .num{direction:ltr;text-align:left}
 </style>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#14181f;--hint:#6b7280;--line:#e5e7eb;--accent:#0f766e;--accent-tx:#fff;--soft:#e6f4f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--tx:#eef0f3;--hint:#9aa3b2;--line:#262b35;--accent:#2dd4bf;--accent-tx:#06201d;--soft:#12302d}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:14px;max-width:520px;background:var(--bg);color:var(--tx);font:15px/1.8 Vazirmatn,system-ui,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+h2{font-size:14px;font-weight:600;color:var(--hint);margin:22px 0 6px}
+.tabs{display:flex;gap:4px;padding:4px;background:var(--line);border-radius:14px;margin-bottom:14px;position:sticky;top:8px;z-index:5}
+.tabs button{flex:1;border:0;background:transparent;color:var(--hint);padding:9px;border-radius:10px;font-weight:600}
+.tabs button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#p1,#p2{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+button,input,select,textarea{font:inherit;color:var(--tx);border-radius:12px}
+input,select,textarea{width:100%;margin-bottom:10px;padding:11px 13px;background:var(--bg);border:1px solid var(--line);outline:0;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+button.primary{width:100%;margin-top:12px;padding:13px;border:0;background:var(--accent);color:var(--accent-tx);font-weight:700;font-size:16px}
+button.primary:active{opacity:.85}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.stars{display:flex;gap:5px}
+.stars button{width:34px;height:34px;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--hint);border-radius:50%;font-size:14px}
+.stars button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-tx);font-weight:700}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card>b{font-size:16px}
+.card>div:first-of-type{color:var(--accent);font-weight:600;margin:2px 0 6px}
+.msg{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:600;color:var(--tx)}
+.msg:empty{display:none}
+.hint{color:var(--hint)!important;font-size:13px;font-weight:400!important}
+.num{direction:ltr;text-align:left}
+</style>
 </head>
 <body>
 <div class="tabs">
